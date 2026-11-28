@@ -1,0 +1,45 @@
+{
+  "name": "tablon-ulima-backend",
+  "version": "1.0.0",
+  "description": "Backend Tablón ULima: usuarios/sesión/recuperación (tablon_ulima) y catálogo de avisos (tablon_libros)",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/app.js",
+    "start": "node src/app.js",
+    "db:create:usuarios": "sequelize-cli db:create --options-path .sequelizerc.usuarios.cjs",
+    "db:create:libros": "sequelize-cli db:create --options-path .sequelizerc.libros.cjs",
+    "db:create": "npm run db:create:usuarios && npm run db:create:libros",
+    "db:migrate:usuarios": "sequelize-cli db:migrate --options-path .sequelizerc.usuarios.cjs",
+    "db:migrate:libros": "sequelize-cli db:migrate --options-path .sequelizerc.libros.cjs",
+    "db:migrate": "npm run db:migrate:usuarios && npm run db:migrate:libros",
+    "db:seed:usuarios": "sequelize-cli db:seed:all --options-path .sequelizerc.usuarios.cjs",
+    "db:seed:libros": "sequelize-cli db:seed:all --options-path .sequelizerc.libros.cjs",
+    "db:seed": "npm run db:seed:usuarios && npm run db:seed:libros",
+    "db:setup": "npm run db:create && npm run db:migrate && npm run db:seed",
+    "db:reset:usuarios": "sequelize-cli db:migrate:undo:all --options-path .sequelizerc.usuarios.cjs && npm run db:migrate:usuarios && npm run db:seed:usuarios",
+    "db:reset:libros": "sequelize-cli db:migrate:undo:all --options-path .sequelizerc.libros.cjs && npm run db:migrate:libros && npm run db:seed:libros",
+    "db:reset": "npm run db:reset:usuarios && npm run db:reset:libros",
+    "db:migrate:acuerdos": "sequelize-cli db:migrate --options-path .sequelizerc.acuerdos.cjs",
+    "db:seed:acuerdos": "sequelize-cli db:seed:all --options-path .sequelizerc.acuerdos.cjs",
+    "db:setup:nube": "npm run db:migrate && npm run db:migrate:acuerdos && npm run db:seed && npm run db:seed:acuerdos"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "sequelize-cli": "^6.6.5"
+  }
+}
