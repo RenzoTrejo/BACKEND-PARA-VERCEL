@@ -217,7 +217,8 @@ const avisos = [
 // Los vendedores están en la base tablon_ulima: abrimos una conexión corta para leer sus ids
 async function idsVendedores() {
   const bd = new Sequelize(cfgUsuarios.database, cfgUsuarios.username, cfgUsuarios.password, {
-    host: cfgUsuarios.host, port: cfgUsuarios.port, dialect: 'postgres', logging: false
+    host: cfgUsuarios.host, port: cfgUsuarios.port, dialect: 'postgres', logging: false,
+    dialectOptions: cfgUsuarios.dialectOptions
   });
   try {
     const correos = [...new Set(avisos.map(a => a.correo))];
